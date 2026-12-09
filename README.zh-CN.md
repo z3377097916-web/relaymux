@@ -8,8 +8,8 @@
 
 <br />
 
-[![Tests: 19 passing](https://img.shields.io/badge/tests-19%20passing-34D399)](test)
-[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-64748B)](docs/ci.workflow.example.yml)
+[![CI](https://github.com/z3377097916-web/relaymux/actions/workflows/ci.yml/badge.svg)](https://github.com/z3377097916-web/relaymux/actions/workflows/ci.yml)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-64748B)](.github/workflows/ci.yml)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/运行时依赖-0-38BDF8)](package.json)
 [![MCP Compatible](https://img.shields.io/badge/MCP-2025--03--26-818CF8)](docs/ARCHITECTURE.md)

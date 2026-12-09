@@ -67,7 +67,23 @@ function isExecutableFile(filePath, isWin) {
 }
 
 /**
+ * 为 Windows cmd.exe /d /s /c 构造安全转义后的单个参数（防空格拆参、防命令注入、消除 DEP0190）。
+ */
+export function escapeWinCmdArg(arg) {
+  const s = String(arg ?? '').replace(/\r?\n/g, ' ')
+  if (s.length === 0) return '""'
+  if (!/[\s"&()<>|^%!]/.test(s)) return s
+  // 转义双引号与反斜杠尾随，并用双引号包裹保护空格与元字符
+  const escaped = s
+    .replace(/(\\*)"/g, '$1$1\\"')
+    .replace(/(\\+)$/, '$1$1')
+    .replace(/%/g, '%%')
+  return `"${escaped}"`
+}
+
+/**
  * 以零 Shell 拼接方式执行外部 CLI，支持 stdin 注入、超时强杀、AbortSignal 取消与输出截断保护。
+ * 在 Windows 下针对 .cmd/.bat 封装脚本使用 cmd.exe /d /s /c + windowsVerbatimArguments 精确转义传参。
  */
 export function runSubprocess({
   command,
@@ -90,13 +106,24 @@ export function runSubprocess({
     const stderrChunks = []
 
     const isWinCmd = process.platform === 'win32' && /\.(cmd|bat)$/i.test(command)
-    const child = spawn(command, args, {
+    let spawnBin = command
+    let spawnArgs = args
+    const spawnOpts = {
       cwd,
       env,
-      shell: isWinCmd,
+      shell: false,
       stdio: ['pipe', 'pipe', 'pipe'],
       windowsHide: true,
-    })
+    }
+
+    if (isWinCmd) {
+      spawnBin = env.ComSpec || process.env.ComSpec || 'cmd.exe'
+      const verbatim = [escapeWinCmdArg(command), ...args.map(escapeWinCmdArg)].join(' ')
+      spawnArgs = ['/d', '/s', '/c', `"${verbatim}"`]
+      spawnOpts.windowsVerbatimArguments = true
+    }
+
+    const child = spawn(spawnBin, spawnArgs, spawnOpts)
 
     const terminateChild = () => {
       if (child.killed) return

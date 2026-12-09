@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
-import { parseStructuredCliOutput } from '../src/drivers/base.js'
+import { escapeWinCmdArg, parseStructuredCliOutput } from '../src/drivers/base.js'
 import { BUILTIN_CLI_DRIVERS } from '../src/drivers/cli-drivers.js'
 import { createOpenAiCompatDriver } from '../src/drivers/openai-compat.js'
 import { DriverRegistry } from '../src/drivers/registry.js'
@@ -111,6 +111,13 @@ test('Smart router routes frontend/long-context tasks to Gemini and backend task
 
   const noSelfPick = selectBestAgent({ prompt: 'Fix SQL concurrency bug', availableAgents: pool, callerAgent: 'codex' })
   assert.equal(noSelfPick.agent, 'claude')
+})
+
+test('escapeWinCmdArg safely quotes spaces and cmd.exe metacharacters', () => {
+  assert.equal(escapeWinCmdArg('--json'), '--json')
+  assert.equal(escapeWinCmdArg('Audit frontend bundle'), '"Audit frontend bundle"')
+  assert.equal(escapeWinCmdArg('a&b|c'), '"a&b|c"')
+  assert.equal(escapeWinCmdArg('say "hi"'), '"say \\"hi\\""')
 })
 
 test('DriverRegistry registers custom CLI agents and built-in mocks', () => {
