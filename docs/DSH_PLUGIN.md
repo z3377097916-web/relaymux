@@ -5,11 +5,13 @@ RelayMux is packaged as a fully compliant **DeepSeek Harness (`dsh`) Cordis Plug
 ## Installation
 
 ```bash
-# For standard Web profile
+# Option A: Fast prebuilt tarball from GitHub Release (recommended — skips build approval)
+dsh plugin --profile web add https://github.com/z3377097916-web/relaymux/releases/download/v1.0.0/relaymux-1.0.0.tgz
+
+# Option B: Direct from GitHub repository
 dsh plugin --profile web add github:z3377097916-web/relaymux
 
-# Or for Desktop profile
-dsh plugin --profile desktop add github:z3377097916-web/relaymux
+# For Desktop profile, replace `web` with `desktop`
 ```
 
 Restart DeepSeek Harness after installation.
