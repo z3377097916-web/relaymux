@@ -1,0 +1,6 @@
+# RelayMux bundle patch for DeepSeek Harness (DSH).
+# Automatically registers the relaymux Cordis host plugin when installed via:
+#   dsh plugin --profile web add github:z3377097916-web/relaymux
+- insert:
+    - id: relaymux
+      name: relaymux

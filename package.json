@@ -1,0 +1,94 @@
+{
+  "name": "relaymux",
+  "version": "1.0.0",
+  "description": "Zero-dependency multi-AI CLI multiplexer: let Codex (GPT), Gemini CLI, Claude Code, DeepSeek Harness (DSH), Kimi & Grok drive each other safely via MCP, native DSH plugin, Git worktree sandboxes, blind cross-model review & live Mission Control UI.",
+  "license": "MIT",
+  "author": "z3377097916-web",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "bin": {
+    "relaymux": "./bin/relaymux.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./dsh": "./src/dsh/plugin.js",
+    "./mcp": "./src/mcp/server.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "docs/",
+    "examples/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md"
+  ],
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node ./bin/relaymux.js serve",
+    "ui": "node ./bin/relaymux.js ui",
+    "doctor": "node ./bin/relaymux.js doctor",
+    "demo": "node ./bin/relaymux.js demo",
+    "test": "node --test test/*.test.js",
+    "test:verbose": "node --test --test-reporter=spec test/*.test.js",
+    "check": "node --check bin/relaymux.js src/index.js src/core/*.js src/drivers/*.js src/mcp/*.js src/dsh/*.js src/installer/*.js src/ui/*.js src/cli/*.js && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "ai-agent",
+    "multi-agent",
+    "codex",
+    "gemini-cli",
+    "claude-code",
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh",
+    "kimi",
+    "grok",
+    "git-worktree",
+    "code-review",
+    "orchestrator",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/z3377097916-web/relaymux.git"
+  },
+  "homepage": "https://github.com/z3377097916-web/relaymux#readme",
+  "bugs": {
+    "url": "https://github.com/z3377097916-web/relaymux/issues"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.1 <0.3.0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

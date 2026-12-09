@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="3" y="3" width="122" height="122" rx="25" stroke="url(#accent)" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M36 38 L64 64 L92 38" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 90 L64 64 L92 90" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="36" y1="38" x2="36" y2="90" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <line x1="92" y1="38" x2="92" y2="90" stroke="#C084FC" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <circle cx="36" cy="38" r="10" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/>
+  <circle cx="92" cy="38" r="10" fill="#0F172A" stroke="#C084FC" stroke-width="4"/>
+  <circle cx="36" cy="90" r="10" fill="#0F172A" stroke="#34D399" stroke-width="4"/>
+  <circle cx="92" cy="90" r="10" fill="#0F172A" stroke="#F472B6" stroke-width="4"/>
+  <circle cx="64" cy="64" r="14" fill="url(#accent)"/>
+  <circle cx="64" cy="64" r="5" fill="#0F172A"/>
+</svg>

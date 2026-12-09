@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.log
+.relaymux/
+coverage/
+.env
+.env.*
+tmp/
+*.tmp
+*.bak

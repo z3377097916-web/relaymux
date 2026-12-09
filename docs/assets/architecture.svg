@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1100" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="hub" x1="340" y1="120" x2="760" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#1A1538"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C084FC"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="500" rx="18" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <text x="36" y="42" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="20" font-weight="800">RelayMux Architecture — Safe Any-to-Any Multi-AI Orchestration</text>
+  <text x="36" y="64" fill="#94A3B8" font-family="ui-sans-serif,sans-serif" font-size="13">Zero external runtime dependencies · Dual MCP + DSH Cordis integration · Isolated Git Worktree patch workflow</text>
+
+  <!-- Left Column: Host Clients -->
+  <g transform="translate(36, 94)">
+    <rect width="230" height="368" rx="14" fill="#0B1222" stroke="#334155"/>
+    <text x="18" y="30" fill="#38BDF8" font-family="ui-monospace,monospace" font-size="12" font-weight="700">1. CALLING HOSTS</text>
+
+    <g transform="translate(16, 48)" font-family="ui-sans-serif,sans-serif">
+      <rect width="198" height="46" rx="10" fill="#111C33" stroke="#38BDF8" stroke-opacity="0.5"/>
+      <text x="14" y="21" fill="#F8FAFC" font-size="13" font-weight="700">Codex CLI / GPT</text>
+      <text x="14" y="37" fill="#94A3B8" font-size="11">~/.codex/config.toml (MCP)</text>
+
+      <rect y="58" width="198" height="46" rx="10" fill="#111C33" stroke="#34D399" stroke-opacity="0.5"/>
+      <text x="14" y="79" fill="#F8FAFC" font-size="13" font-weight="700">Claude Code</text>
+      <text x="14" y="95" fill="#94A3B8" font-size="11">~/.claude.json (MCP)</text>
+
+      <rect y="116" width="198" height="46" rx="10" fill="#111C33" stroke="#C084FC" stroke-opacity="0.5"/>
+      <text x="14" y="137" fill="#F8FAFC" font-size="13" font-weight="700">Gemini CLI / Antigravity</text>
+      <text x="14" y="153" fill="#94A3B8" font-size="11">settings.json / mcp_config</text>
+
+      <rect y="174" width="198" height="46" rx="10" fill="#111C33" stroke="#F472B6" stroke-opacity="0.5"/>
+      <text x="14" y="195" fill="#F8FAFC" font-size="13" font-weight="700">DeepSeek Harness (DSH)</text>
+      <text x="14" y="211" fill="#94A3B8" font-size="11">Native Cordis Plugin (7 tools)</text>
+
+      <rect y="232" width="198" height="46" rx="10" fill="#111C33" stroke="#FBBF24" stroke-opacity="0.5"/>
+      <text x="14" y="253" fill="#F8FAFC" font-size="13" font-weight="700">Cursor / Terminal / Web UI</text>
+      <text x="14" y="269" fill="#94A3B8" font-size="11">relaymux ask | review | ui</text>
+    </g>
+  </g>
+
+  <!-- Center Column: RelayMux Core -->
+  <g transform="translate(328, 94)">
+    <rect width="430" height="368" rx="14" fill="url(#hub)" stroke="#818CF8" stroke-width="1.8"/>
+    <text x="20" y="30" fill="#C7D2FE" font-family="ui-monospace,monospace" font-size="12" font-weight="700">2. RELAYMUX CORE ENGINE (0 RUNTIME DEPS)</text>
+
+    <!-- Protocols -->
+    <rect x="20" y="46" width="188" height="58" rx="10" fill="#0B1222" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="34" y="70" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">MCP Stdio Server</text>
+    <text x="34" y="88" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">NDJSON + Content-Length</text>
+
+    <rect x="222" y="46" width="188" height="58" rx="10" fill="#0B1222" stroke="#F472B6" stroke-opacity="0.5"/>
+    <text x="236" y="70" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">DSH Cordis Adapter</text>
+    <text x="236" y="88" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">npm + Electron app.asar</text>
+
+    <!-- Guard + Router -->
+    <rect x="20" y="118" width="390" height="62" rx="10" fill="#0B1222" stroke="#FBBF24" stroke-opacity="0.6"/>
+    <text x="34" y="142" fill="#FDE68A" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Safety Guardrails &amp; Smart Router</text>
+    <text x="34" y="162" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">RELAYMUX_DEPTH &amp; Cycle Guard · Secret Redactor · auto-router</text>
+
+    <!-- Worktree Sandbox -->
+    <rect x="20" y="194" width="390" height="74" rx="10" fill="#0B1222" stroke="#34D399" stroke-opacity="0.65"/>
+    <text x="34" y="218" fill="#6EE7B7" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Git Worktree Sandbox &amp; Patch Pipeline</text>
+    <text x="34" y="238" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">git worktree add --detach → Peer Edits → git diff (incl. new files)</text>
+    <text x="34" y="255" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">→ Main repo untouched → git apply --check → apply or discard</text>
+
+    <!-- Bottom row: Consensus + Mission Control -->
+    <rect x="20" y="282" width="188" height="66" rx="10" fill="#0B1222" stroke="#C084FC" stroke-opacity="0.55"/>
+    <text x="34" y="306" fill="#E9D5FF" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Blind Cross-Review</text>
+    <text x="34" y="325" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">2+ models → Consensus</text>
+
+    <rect x="222" y="282" width="188" height="66" rx="10" fill="#0B1222" stroke="#38BDF8" stroke-opacity="0.55"/>
+    <text x="236" y="306" fill="#BAE6FD" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="700">Live Mission Control</text>
+    <text x="236" y="325" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="10.5">127.0.0.1 + 256b Token</text>
+  </g>
+
+  <!-- Right Column: Target Peer CLIs -->
+  <g transform="translate(820, 94)">
+    <rect width="244" height="368" rx="14" fill="#0B1222" stroke="#334155"/>
+    <text x="18" y="30" fill="#C084FC" font-family="ui-monospace,monospace" font-size="12" font-weight="700">3. PEER WORKERS (9+)</text>
+
+    <g transform="translate(16, 48)" font-family="ui-monospace,monospace" font-size="12">
+      <rect width="212" height="34" rx="8" fill="#111C33" stroke="#1E293B"/>
+      <text x="12" y="21" fill="#38BDF8">codex exec --json</text>
+
+      <rect y="42" width="212" height="34" rx="8" fill="#111C33" stroke="#1E293B"/>
+      <text x="12" y="63" fill="#C084FC">gemini -p --output-format</text>
+
+      <rect y="84" width="212" height="34" rx="8" fill="#111C33" stroke="#1E293B"/>
+      <text x="12" y="105" fill="#34D399">claude -p --permission-mode</text>
+
+      <rect y="126" width="212" height="34" rx="8" fill="#111C33" stroke="#1E293B"/>
+      <text x="12" y="147" fill="#F472B6">dsh run · kimi -p · grok -p</text>
+
+      <rect y="168" width="212" height="34" rx="8" fill="#111C33" stroke="#1E293B"/>
+      <text x="12" y="189" fill="#FBBF24">opencode run · hermes -z</text>
+
+      <rect y="210" width="212" height="44" rx="8" fill="#111C33" stroke="#334155"/>
+      <text x="12" y="229" fill="#E2E8F0">OpenAI-Compatible API</text>
+      <text x="12" y="245" fill="#94A3B8" font-size="10.5">Ollama · DeepSeek · OpenRouter</text>
+
+      <rect y="262" width="212" height="42" rx="8" fill="#0F172A" stroke="#334155" stroke-dasharray="4 3"/>
+      <text x="12" y="281" fill="#94A3B8">Custom CLI + Zero-Key Mock</text>
+      <text x="12" y="296" fill="#64748B" font-size="10.5">~/.relaymux/config.json</text>
+    </g>
+  </g>
+
+  <!-- Arrows -->
+  <line x1="266" y1="278" x2="322" y2="278" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <line x1="758" y1="278" x2="814" y2="278" stroke="#C084FC" stroke-width="2.5" marker-end="url(#arrowPurple)" marker-start="url(#arrowPurple)"/>
+</svg>

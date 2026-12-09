@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060A14"/>
+      <stop offset="50%" stop-color="#0D1528"/>
+      <stop offset="100%" stop-color="#171130"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="20%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="82%" cy="70%" r="45%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <linearGradient id="wireGrad" x1="720" y1="70" x2="1120" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="340" rx="22" fill="url(#bgGrad)"/>
+  <rect width="1200" height="340" rx="22" fill="url(#glowCyan)"/>
+  <rect width="1200" height="340" rx="22" fill="url(#glowPurple)"/>
+  <rect x="1.5" y="1.5" width="1197" height="337" rx="20.5" stroke="#334155" stroke-opacity="0.65" stroke-width="1.5"/>
+
+  <!-- Subtle background grid -->
+  <g stroke="#1E293B" stroke-opacity="0.45" stroke-width="1">
+    <line x1="0" y1="85" x2="1200" y2="85"/>
+    <line x1="0" y1="170" x2="1200" y2="170"/>
+    <line x1="0" y1="255" x2="1200" y2="255"/>
+    <line x1="240" y1="0" x2="240" y2="340"/>
+    <line x1="480" y1="0" x2="480" y2="340"/>
+    <line x1="720" y1="0" x2="720" y2="340"/>
+    <line x1="960" y1="0" x2="960" y2="340"/>
+  </g>
+
+  <!-- Left brand copy -->
+  <g transform="translate(64, 62)">
+    <rect x="0" y="0" width="218" height="30" rx="15" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <circle cx="16" cy="15" r="4.5" fill="#34D399"/>
+    <text x="30" y="19.5" fill="#BAE6FD" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="600">ZERO DEPENDENCIES · MCP + DSH</text>
+
+    <text x="0" y="98" fill="url(#titleGrad)" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="68" font-weight="900" letter-spacing="-2">RelayMux</text>
+
+    <text x="2" y="138" fill="#E2E8F0" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="21" font-weight="600">Let Codex (GPT), Gemini CLI, Claude Code &amp; DSH drive each other.</text>
+    <text x="2" y="168" fill="#94A3B8" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="15.5">Any-to-Any CLI Multiplexer · Git Worktree Sandboxes · Blind Cross-Review · Live Mission Control</text>
+
+    <!-- Feature pills -->
+    <g transform="translate(0, 194)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">
+      <rect x="0" y="0" width="136" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+      <text x="14" y="19" fill="#38BDF8">9+ AI Drivers</text>
+
+      <rect x="148" y="0" width="160" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+      <text x="162" y="19" fill="#34D399">Worktree Sandbox</text>
+
+      <rect x="320" y="0" width="150" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+      <text x="334" y="19" fill="#C084FC">Blind Cross-Review</text>
+
+      <rect x="482" y="0" width="140" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+      <text x="496" y="19" fill="#FBBF24">Cycle Guard</text>
+    </g>
+  </g>
+
+  <!-- Right mesh visual -->
+  <g transform="translate(730, 32)">
+    <!-- Connection lines -->
+    <line x1="90" y1="62" x2="215" y2="138" stroke="url(#wireGrad)" stroke-width="3" stroke-opacity="0.8"/>
+    <line x1="340" y1="62" x2="215" y2="138" stroke="url(#wireGrad)" stroke-width="3" stroke-opacity="0.8"/>
+    <line x1="90" y1="214" x2="215" y2="138" stroke="url(#wireGrad)" stroke-width="3" stroke-opacity="0.8"/>
+    <line x1="340" y1="214" x2="215" y2="138" stroke="url(#wireGrad)" stroke-width="3" stroke-opacity="0.8"/>
+    <line x1="90" y1="62" x2="340" y2="62" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <line x1="90" y1="214" x2="340" y2="214" stroke="#C084FC" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+    <!-- Node: Codex -->
+    <rect x="18" y="34" width="144" height="54" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+    <circle cx="38" cy="61" r="6" fill="#38BDF8"/>
+    <text x="53" y="57" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="14" font-weight="700">Codex (GPT)</text>
+    <text x="53" y="74" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">Architecture · Fix</text>
+
+    <!-- Node: Gemini -->
+    <rect x="268" y="34" width="144" height="54" rx="14" fill="#0F172A" stroke="#C084FC" stroke-width="1.8"/>
+    <circle cx="288" cy="61" r="6" fill="#C084FC"/>
+    <text x="303" y="57" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="14" font-weight="700">Gemini CLI</text>
+    <text x="303" y="74" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">1M Context · UI</text>
+
+    <!-- Node: Claude -->
+    <rect x="18" y="188" width="144" height="54" rx="14" fill="#0F172A" stroke="#34D399" stroke-width="1.8"/>
+    <circle cx="38" cy="215" r="6" fill="#34D399"/>
+    <text x="53" y="211" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="14" font-weight="700">Claude Code</text>
+    <text x="53" y="228" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">Audit · Deep Code</text>
+
+    <!-- Node: DSH & Peers -->
+    <rect x="268" y="188" width="144" height="54" rx="14" fill="#0F172A" stroke="#F472B6" stroke-width="1.8"/>
+    <circle cx="288" cy="215" r="6" fill="#F472B6"/>
+    <text x="303" y="211" fill="#F8FAFC" font-family="ui-sans-serif,sans-serif" font-size="14" font-weight="700">DSH · Kimi · Grok</text>
+    <text x="303" y="228" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="11">Cordis · Ollama</text>
+
+    <!-- Center Hub -->
+    <circle cx="215" cy="138" r="42" fill="#0B1222" stroke="url(#wireGrad)" stroke-width="3"/>
+    <circle cx="215" cy="138" r="29" fill="url(#wireGrad)"/>
+    <text x="215" y="135" text-anchor="middle" fill="#060A14" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="900">RELAY</text>
+    <text x="215" y="150" text-anchor="middle" fill="#060A14" font-family="ui-sans-serif,sans-serif" font-size="13" font-weight="900">MUX</text>
+  </g>
+</svg>

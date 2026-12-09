@@ -1,0 +1,33 @@
+{
+  "defaultTimeoutMs": 300000,
+  "maxDepth": 2,
+  "maxConcurrency": 4,
+  "defaultSandbox": "read-only",
+  "redactSecrets": true,
+  "openaiCompat": {
+    "ollama": {
+      "name": "Local Ollama Peer",
+      "vendor": "Ollama",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "model": "qwen2.5-coder:latest",
+      "strengths": ["local", "private", "fast-coding"]
+    },
+    "deepseek-api": {
+      "name": "DeepSeek API Peer",
+      "vendor": "DeepSeek",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "model": "deepseek-chat",
+      "strengths": ["cost-effective", "reasoning", "bilingual"]
+    }
+  },
+  "customAgents": {
+    "aider": {
+      "name": "Aider CLI",
+      "vendor": "Community",
+      "command": "aider",
+      "args": ["--yes", "--message", "{{prompt}}"],
+      "strengths": ["git-edits", "refactoring"]
+    }
+  }
+}

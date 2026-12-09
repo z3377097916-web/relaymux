@@ -1,0 +1,19 @@
+name: Feature or Driver Request
+description: Suggest a new AI CLI driver, orchestration primitive, or host integration
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow
+      description: What multi-agent workflow or CLI tool are you trying to connect?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Expected CLI flags, MCP tool parameters, or UX behavior.
+    validations:
+      required: true

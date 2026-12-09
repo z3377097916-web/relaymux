@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RelayMux — Multi-AI Mission Control</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-2: #111c33;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --purple: #c084fc;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 15% 10%, rgba(56,189,248,.12), transparent 36%),
+                  radial-gradient(circle at 85% 0%, rgba(192,132,252,.12), transparent 34%),
+                  var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+    .shell { max-width: 1320px; margin: 0 auto; padding: 22px 24px 48px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 20px; border-radius: 16px; background: rgba(15,23,42,.85);
+      border: 1px solid var(--border); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo), var(--purple));
+      color: #070b14; font-weight: 900; font-size: 16px; letter-spacing: -.03em;
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .brand small { display: block; color: var(--muted); font-size: 12px; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+      border-radius: 999px; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.35);
+      color: var(--green); font-size: 12px; font-weight: 600;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0; }
+    .stat {
+      padding: 14px 16px; border-radius: 14px; background: rgba(15,23,42,.8);
+      border: 1px solid var(--border);
+    }
+    .stat .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+    .stat .val { font-size: 24px; font-weight: 800; margin-top: 6px; background: linear-gradient(90deg,#f8fafc,var(--cyan)); -webkit-background-clip:text; color:transparent; }
+    .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: rgba(15,23,42,.82); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card h2 { margin: 0; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+    .agent {
+      padding: 12px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .agent.online { border-color: rgba(56,189,248,.4); }
+    .agent-top { display: flex; justify-content: space-between; align-items: center; }
+    .agent-name { font-weight: 700; font-size: 14px; }
+    .badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
+    .badge.ok { background: rgba(52,211,153,.15); color: var(--green); }
+    .badge.off { background: rgba(148,163,184,.12); color: var(--muted); }
+    .badge.pending { background: rgba(251,191,36,.15); color: var(--amber); }
+    .badge.err { background: rgba(248,113,113,.15); color: var(--red); }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: rgba(129,140,248,.12); color: #c7d2fe; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    select, input, textarea {
+      background: #080e1c; color: var(--text); border: 1px solid #334155;
+      border-radius: 10px; padding: 9px 11px; font-size: 13px; font-family: inherit;
+    }
+    textarea { width: 100%; min-height: 82px; resize: vertical; }
+    button {
+      border: 0; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
+      cursor: pointer; background: linear-gradient(135deg, var(--cyan), var(--indigo)); color: #06101f;
+    }
+    button.ghost { background: #1e293b; color: var(--text); font-weight: 600; }
+    button.danger { background: rgba(248,113,113,.18); color: var(--red); border: 1px solid rgba(248,113,113,.35); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    pre {
+      margin: 0; padding: 12px; border-radius: 10px; background: #060a13; border: 1px solid #1e293b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 12px;
+      overflow: auto; max-height: 300px; white-space: pre-wrap; word-break: break-word;
+    }
+    .list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow: auto; }
+    .item {
+      padding: 11px 12px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .item-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+    .diff-line-add { color: var(--green); }
+    .diff-line-del { color: var(--red); }
+    .diff-line-hunk { color: var(--cyan); }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="logo">RM</div>
+        <div>
+          <h1>RelayMux Mission Control</h1>
+          <small>Any-to-Any Multi-AI CLI Multiplexer &amp; Git Worktree Sandbox Console</small>
+        </div>
+      </div>
+      <div class="row">
+        <span class="live-pill" id="sseStatus"><span class="dot"></span>Live SSE Connected</span>
+        <button class="ghost" onclick="refreshState(true)">Re-scan CLIs</button>
+      </div>
+    </header>
+
+    <section class="stats" id="statsBar"></section>
+
+    <div class="grid">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <section class="card">
+          <div class="card-head">
+            <h2>Peer AI Mesh Topology</h2>
+            <span class="muted" id="agentCountLabel">Loading...</span>
+          </div>
+          <div class="agents-grid" id="agentsGrid"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Live Relay Playground</h2>
+            <span class="muted">Delegate directly from Mission Control</span>
+          </div>
+          <div class="row">
+            <select id="agentSelect"></select>
+            <select id="sandboxSelect">
+              <option value="read-only">sandbox: read-only (safest)</option>
+              <option value="worktree">sandbox: worktree (isolated Git patch)</option>
+              <option value="workspace-write">sandbox: workspace-write</option>
+            </select>
+            <button id="runBtn" onclick="runPlayground()">Dispatch Task</button>
+          </div>
+          <textarea id="promptInput" placeholder="e.g. Review src/core/guard.js for edge cases, or try mock agent for an instant zero-key demo..."></textarea>
+          <pre id="playgroundOutput">Ready. Pick a peer agent above and click Dispatch Task.</pre>
+        </section>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <section class="card">
+          <div class="card-head">
+            <h2>Worktree Sandbox Patches</h2>
+            <span class="muted">Review &amp; Apply safely</span>
+          </div>
+          <div class="list" id="patchesList"></div>
+          <pre id="diffViewer" style="display:none;"></pre>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Recent Relay Timeline</h2>
+            <span class="muted">Auto-updating via SSE</span>
+          </div>
+          <div class="list" id="runsList"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN = '__RELAYMUX_TOKEN__';
+    const headers = () => ({ 'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json' });
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, { ...opts, headers: { ...headers(), ...(opts.headers || {}) } });
+      return res.json();
+    }
+
+    function renderStats(stats) {
+      const cards = [
+        ['Total Runs', stats.totalRuns],
+        ['Success Rate', stats.successRate + '%'],
+        ['Avg Latency', stats.avgDurationMs + ' ms'],
+        ['Pending Patches', stats.pendingPatches],
+        ['Active Sessions', stats.activeSessions],
+      ];
+      document.getElementById('statsBar').innerHTML = cards.map(([label, val]) =>
+        '<div class="stat"><div class="label">' + esc(label) + '</div><div class="val">' + esc(val) + '</div></div>'
+      ).join('');
+    }
+
+    function renderAgents(agents) {
+      const onlineCount = agents.filter(a => a.available).length;
+      document.getElementById('agentCountLabel').textContent = onlineCount + ' / ' + agents.length + ' available';
+      document.getElementById('agentsGrid').innerHTML = agents.map(a => `
+        <div class="agent ${a.available ? 'online' : ''}">
+          <div class="agent-top">
+            <span class="agent-name">${esc(a.id)}</span>
+            <span class="badge ${a.available ? 'ok' : 'off'}">${a.available ? 'ONLINE' : 'MISSING'}</span>
+          </div>
+          <div class="muted">${esc(a.name)}</div>
+          <div class="muted" style="font-family:monospace;font-size:11px;">${esc(a.version || a.installHint || '')}</div>
+          <div class="tags">${(a.strengths || []).slice(0, 3).map(s => '<span class="tag">' + esc(s) + '</span>').join('')}</div>
+        </div>
+      `).join('');
+
+      const sel = document.getElementById('agentSelect');
+      const prev = sel.value;
+      const options = ['<option value="auto">agent: auto (smart router)</option>']
+        .concat(agents.map(a => `<option value="${esc(a.id)}">${esc(a.id)} ${a.available ? '✓' : '(offline)'}</option>`));
+      sel.innerHTML = options.join('');
+      if (prev) sel.value = prev;
+    }
+
+    function renderPatches(patches) {
+      const el = document.getElementById('patchesList');
+      if (!patches.length) {
+        el.innerHTML = '<div class="muted">No worktree patches yet. Run a task with <code>sandbox="worktree"</code> or <code>relaymux demo</code>.</div>';
+        return;
+      }
+      el.innerHTML = patches.map(p => `
+        <div class="item">
+          <div class="item-meta">
+            <strong>${esc(p.id)}</strong>
+            <span class="badge ${p.status === 'pending' ? 'pending' : p.status === 'applied' ? 'ok' : 'off'}">${esc(p.status)}</span>
+          </div>
+          <div class="muted">by <strong>${esc(p.agent)}</strong> · ${p.fileCount} file(s) · +${p.insertions}/-${p.deletions}</div>
+          <div class="row">
+            <button class="ghost" onclick="inspectPatch('${esc(p.id)}')">View Diff</button>
+            ${p.status === 'pending' ? `
+              <button class="ghost" onclick="applyPatch('${esc(p.id)}', true)">Dry-Run</button>
+              <button onclick="applyPatch('${esc(p.id)}', false)">Apply</button>
+              <button class="danger" onclick="discardPatch('${esc(p.id)}')">Discard</button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRuns(runs) {
+      const el = document.getElementById('runsList');
+      if (!runs.length) {
+        el.innerHTML = '<div class="muted">No delegations recorded yet.</div>';
+        return;
+      }
+      el.innerHTML = runs.map(r => `
+        <div class="item">
+          <div class="item-meta">
+            <span><strong>${esc(r.callerAgent)}</strong> &rarr; <strong>${esc(r.agent)}</strong> (${esc(r.sandbox)})</span>
+            <span class="badge ${r.ok ? 'ok' : 'err'}">${r.ok ? 'OK · ' + r.durationMs + 'ms' : 'FAIL'}</span>
+          </div>
+          <div class="muted">${esc(r.promptPreview || '')}</div>
+        </div>
+      `).join('');
+    }
+
+    async function refreshState(refresh = false) {
+      const data = await api('/api/state' + (refresh ? '?refresh=1' : ''));
+      if (!data.ok) return;
+      renderStats(data.stats);
+      renderAgents(data.agents);
+      renderPatches(data.patches);
+      renderRuns(data.runs);
+    }
+
+    async function runPlayground() {
+      const btn = document.getElementById('runBtn');
+      const out = document.getElementById('playgroundOutput');
+      const prompt = document.getElementById('promptInput').value.trim();
+      if (!prompt) return;
+      btn.disabled = true;
+      out.textContent = 'Running delegation...';
+      try {
+        const res = await api('/api/ask', {
+          method: 'POST',
+          body: JSON.stringify({
+            agent: document.getElementById('agentSelect').value,
+            sandbox: document.getElementById('sandboxSelect').value,
+            prompt,
+          }),
+        });
+        out.textContent = JSON.stringify(res, null, 2);
+        await refreshState(false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function inspectPatch(id) {
+      const res = await api('/api/patches/' + encodeURIComponent(id));
+      const viewer = document.getElementById('diffViewer');
+      if (!res.ok) return;
+      viewer.style.display = 'block';
+      const lines = (res.patch.diff || '(empty diff)').split('\n').map(line => {
+        if (line.startsWith('+') && !line.startsWith('+++')) return '<span class="diff-line-add">' + esc(line) + '</span>';
+        if (line.startsWith('-') && !line.startsWith('---')) return '<span class="diff-line-del">' + esc(line) + '</span>';
+        if (line.startsWith('@@')) return '<span class="diff-line-hunk">' + esc(line) + '</span>';
+        return esc(line);
+      });
+      viewer.innerHTML = lines.join('\n');
+    }
+
+    async function applyPatch(id, dryRun) {
+      const res = await api('/api/patches/' + encodeURIComponent(id) + '/apply', {
+        method: 'POST',
+        body: JSON.stringify({ dryRun }),
+      });
+      document.getElementById('playgroundOutput').textContent = JSON.stringify(res, null, 2);
+      await refreshState(false);
+    }
+
+    async function discardPatch(id) {
+      const res = await api('/api/patches/' + encodeURIComponent(id) + '/discard', { method: 'POST' });
+      document.getElementById('playgroundOutput').textContent = JSON.stringify(res, null, 2);
+      await refreshState(false);
+    }
+
+    const es = new EventSource('/api/events?token=' + encodeURIComponent(TOKEN));
+    es.onmessage = () => refreshState(false);
+    es.onerror = () => {
+      document.getElementById('sseStatus').innerHTML = '<span class="dot" style="background:#fbbf24;box-shadow:none"></span>Reconnecting...';
+    };
+
+    refreshState(false);
+  </script>
+</body>
+</html>

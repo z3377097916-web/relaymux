@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" fill="none">
+  <rect width="960" height="440" rx="16" fill="#0A0F1E" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- Window header -->
+  <rect width="960" height="38" rx="16" fill="#111827"/>
+  <rect y="22" width="960" height="16" fill="#111827"/>
+  <circle cx="24" cy="19" r="6" fill="#F87171"/>
+  <circle cx="44" cy="19" r="6" fill="#FBBF24"/>
+  <circle cx="64" cy="19" r="6" fill="#34D399"/>
+  <text x="480" y="23" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5">relaymux — Codex drives Gemini inside isolated Git Worktree + Blind Review</text>
+
+  <g transform="translate(26, 66)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">
+    <text y="0" fill="#38BDF8">$ relaymux ask gemini "Refactor auth middleware and add rate limiting" --sandbox worktree</text>
+    <text y="24" fill="#64748B">────────────────────────────────────────────────────────────────────────────────</text>
+    <text y="44" fill="#38BDF8" font-weight="700">⚡ RelayMux  Delegated to gemini (worktree)</text>
+    <text y="62" fill="#94A3B8">run=run_mxf9k2 · session=sess_91a8 · 1842ms · chain=[codex → gemini] · depth=1/2</text>
+    <text y="82" fill="#64748B">────────────────────────────────────────────────────────────────────────────────</text>
+
+    <text y="106" fill="#E2E8F0">Refactored src/auth.js with sliding-window limiter inside isolated worktree.</text>
+    <text y="128" fill="#FBBF24" font-weight="700">📦 Worktree Sandbox Patch Captured: patch_mxf9k2_8b1f (2 files, +48 / -9)</text>
+    <text y="148" fill="#94A3B8">   Main workspace untouched! Verify via: relaymux patches show patch_mxf9k2_8b1f</text>
+
+    <text y="184" fill="#38BDF8">$ relaymux review --agents codex,claude</text>
+    <text y="208" fill="#E2E8F0" font-weight="700">Consensus Verdict: <tspan fill="#34D399">APPROVE</tspan>  |  Average Score: <tspan fill="#38BDF8">94/100</tspan> (2 independent blind reviewers)</text>
+    <text y="230" fill="#94A3B8">  codex   · APPROVE · 95/100 · 1 low finding  · 1420ms</text>
+    <text y="248" fill="#94A3B8">  claude  · APPROVE · 93/100 · 1 low finding  · 1610ms</text>
+
+    <text y="284" fill="#38BDF8">$ relaymux patches apply patch_mxf9k2_8b1f</text>
+    <text y="306" fill="#34D399">✓ git apply --check passed cleanly (0 conflicts)</text>
+    <text y="326" fill="#34D399">✓ Applied patch "patch_mxf9k2_8b1f" cleanly to /repo (2 files, +48/-9)</text>
+
+    <text y="356" fill="#C084FC">$ relaymux ui</text>
+    <text y="376" fill="#94A3B8">  Secure Mission Control: <tspan fill="#38BDF8">http://127.0.0.1:4318/?token=a8f4...9e2c</tspan> (SSE Live)</text>
+  </g>
+</svg>
