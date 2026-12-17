@@ -15,6 +15,8 @@
 [![MCP Compatible](https://img.shields.io/badge/MCP-2025--03--26-818CF8)](docs/ARCHITECTURE.md)
 [![DSH Plugin](https://img.shields.io/badge/DSH-原生插件-F472B6)](docs/DSH_PLUGIN.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-34D399)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-z3377097916-web-relaymux-65fec39a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-z3377097916-web-relaymux-65fec39a)
+
 
 <p>
   <strong>让 Codex (GPT)、Gemini CLI、Claude Code、DeepSeek Harness (DSH)、Kimi 与 Grok 真正安全地互相操控干活。</strong><br />
